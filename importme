@@ -1,0 +1,48 @@
+def identify_linkedin_format(hook_text, api_key):
+    # Configure the Gemini API with your API key
+    genai.configure(api_key=api_key)
+    
+    # Initialize the model (using gemini-1.5-pro or gemini-pro depending on your access)
+    model = genai.GenerativeModel('gemini-1.5-pro')
+    
+    # Define the prompt using your specific constraints and formats
+    prompt = f"""
+    You are an expert social media strategist. Analyze the following LinkedIn post hook and identify the MOST appropriate post format for it from the list provided below. 
+
+    Hook: "{hook_text}"
+
+    Choose exactly ONE format from this list:
+    - BAB (Before - After - Bridge)
+    - SLAP (Simple Listicle, Actionable Post)
+    - PAS (Problem - Agitation - Solution)
+    - What People Think vs. Reality
+    - Chronological Transformation
+    - Polls: Interactive, one-question polls 
+    - Text-Only Posts: Simple, no-media posts.
+    - Articles/Newsletter: Long-form, SEO-friendly content designed for in-depth thought leadership.
+    - Educational/How-To: Tutorials, step-by-step guides.
+    - Personal Branding/Storytelling: Sharing personal mistakes, lessons, or career wins.
+    - Case Studies/Social Proof: Before-and-after results illustrating impact.
+
+    Return only the name of the chosen format, followed by a brief 1-2 sentence explanation of why it fits the hook perfectly.
+    """
+    
+    # Generate the response
+    try:
+        response = model.generate_content(prompt)
+        return response.text
+    except Exception as e:
+        return f"An error occurred: {e}"
+
+# --- Example Usage ---
+if __name__ == "__main__":
+    # Replace with your actual Gemini API key
+    MY_API_KEY = "YOUR_GEMINI_API_KEY"
+    
+    # The hook from our previous conversation
+    sample_hook = 'Being a "Subject Matter Expert" is actually your biggest bottleneck. Here’s why.'
+    
+    # Run the function
+    result = identify_linkedin_format(sample_hook, MY_API_KEY)
+    print("Recommended Format:")
+    print(result)
